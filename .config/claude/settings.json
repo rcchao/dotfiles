@@ -13,24 +13,75 @@
       "Bash(gh pr diff *)",
       "Bash(gh pr list *)",
       "Bash(gh pr checks *)",
-      "Bash(gh pr comments *)"
+      "Bash(gh pr comments *)",
+      "Bash(pnpm lint:comments*)",
+      "Bash(pnpm run typecheck:affected)",
+      "Bash(pnpm run typecheck:affected *)",
+      "Bash(pnpm test:integration *)",
+      "mcp__linear-server__get_issue",
+      "mcp__linear-server__list_issues",
+      "mcp__linear-server__list_comments",
+      "mcp__datadog__search_datadog_logs",
+      "mcp__datadog__search_datadog_rum_events",
+      "mcp__datadog__analyze_datadog_logs",
+      "mcp__notion__notion-fetch",
+      "mcp__notion__notion-search",
+      "mcp__claude_ai_Slack__slack_search_public_and_private",
+      "mcp__claude_ai_Slack__slack_read_channel",
+      "mcp__statsig__Get_Gate_Details_by_ID"
     ],
     "deny": [
-      "Bash(git commit:*)",
-      "Bash(git push:*)"
+      "Bash(gh pr merge:*)"
     ],
     "defaultMode": "auto"
   },
   "hooks": {
-  "Stop": [
-    { "hooks": [{ "type": "command", "command": "afplay /System/Library/Sounds/Glass.aiff" }] }
-  ]
-},
-  "skipAutoPermissionPrompt": true,
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Tink.aiff"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/Users/rebeccachao/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "npx -y ccstatusline@latest"
   },
+  "enabledPlugins": {
+    "ponytail@ponytail": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
+  },
+  "effortLevel": "xhigh",
+  "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
   "preferences": {
     "custom_instructions": "If a new feature is implemented, always end the response with: what features were added, how to test them, and the expected output."
   }
